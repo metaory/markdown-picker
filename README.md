@@ -6,6 +6,9 @@
     </p>
 </div>
 
+> ![NOTE]
+> Pending chrome webstore 🚧
+
 <div align="center">
     <img src="assets/marquee-promo-tile.png" alt="promo" width="70%" />
     <br>
