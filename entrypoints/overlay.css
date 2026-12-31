@@ -1,0 +1,51 @@
+:is(#md-box, #md-toast) {
+  all: initial;
+  position: fixed;
+  z-index: 2147483647;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+#md-box {
+  top: var(--y, 0);
+  left: var(--x, 0);
+  width: var(--w, 0);
+  height: var(--h, 0);
+  border: 2px dashed mediumvioletred;
+  background: rgb(255 80 200 / 10%);
+}
+
+#md-toast {
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 22px 40px;
+  border: none;
+  border-radius: 18px;
+  background: hsl(80deg 75% 40% / 10%);
+  backdrop-filter: blur(20px);
+  color: white;
+  font:
+    bold 12px / 1.2 system-ui,
+    sans-serif;
+  animation: md-toast 1.5s forwards;
+  @media (prefers-reduced-motion: reduce) {
+    animation-name: md-toast-hold;
+  }
+}
+
+@keyframes md-toast {
+  0%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes md-toast-hold {
+  to {
+    opacity: 1;
+  }
+}

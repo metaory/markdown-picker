@@ -1,0 +1,31 @@
+{
+  "name": "html-to-markdown-selector",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Pick a page element and copy it as Markdown",
+  "homepage": "https://metaory.github.io/html-to-markdown-selector/",
+  "bugs": "https://github.com/metaory/html-to-markdown-selector/issues",
+  "license": "MIT",
+  "author": "metaory <metaory@gmail.com>",
+  "repository": "git+https://github.com/metaory/html-to-markdown-selector.git",
+  "type": "module",
+  "scripts": {
+    "dev": "wxt",
+    "dev:firefox": "wxt -b firefox",
+    "build": "wxt build",
+    "build:firefox": "wxt build -b firefox",
+    "zip": "wxt zip",
+    "zip:firefox": "wxt zip -b firefox",
+    "postinstall": "wxt prepare"
+  },
+  "dependencies": {
+    "turndown": "^7.2.5",
+    "turndown-plugin-gfm": "^1.0.2"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vite": "^8.1.5",
+    "web-ext": "^10.5.0",
+    "wxt": "^0.21.3"
+  }
+}
