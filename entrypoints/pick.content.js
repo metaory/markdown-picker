@@ -1,4 +1,4 @@
-import { toMd } from "@/utils/md";
+import { copy, toMd } from "@/utils/md";
 
 const KEY = "__mdPick";
 
@@ -69,15 +69,13 @@ export default defineContentScript({
       },
       click: async (e) => {
         const el = fromEvent(e, box);
-        if (!el) return;
         e.preventDefault();
         e.stopPropagation();
         stop();
-        const copied = await navigator.clipboard.writeText(toMd(el)).then(
-          () => true,
-          () => false,
-        );
-        toast(copied ? "Copied" : "Copy failed");
+        if (!el) return;
+        const md = toMd(el);
+        if (!md) return toast("Nothing to copy");
+        toast((await copy(md)) ? "Copied" : "Copy failed");
       },
       keydown: (e) => {
         if (e.key !== "Escape") return;

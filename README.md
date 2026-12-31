@@ -1,50 +1,29 @@
-# HTML to Markdown Selector
+<div align="center">
+    <img src="public/512.png" alt="icon" height="128" />
+    <h2>HTML to Markdown Selector</h2>
+    <p>
+      Select any element on a webpage and copy it as Markdown
+    </p>
+</div>
 
-Pick a page element the way DevTools inspect does, then copy that element as Markdown.
+<div align="center">
+    <img src="assets/marquee-promo-tile.png" alt="promo" width="70%" />
+    <br>
+    <img src="assets/screenshot.png" alt="screenshot" width="70%" />
+</div>
 
-## Dev
+## Use it
 
-```sh
-pnpm i
-pnpm dev
-```
+1. Open the extension from your browser toolbar, then choose **Pick Element**.
+2. Move over the page to highlight an element.
+3. Click the element to copy its Markdown to your clipboard.
 
-WXT opens a Chromium-family browser with the extension and hot-reloads on save. Use `pnpm dev:firefox` for Firefox.
+Press **Escape** to stop selecting. You can also start the picker with **Alt+Shift+S** (or set your own shortcut using **Set shortcut** in the extension popup).
 
-Click the toolbar icon, then **Pick element** to start immediately. Use **Set shortcut** to open the browser shortcut page. After the combo is set, pressing it starts the same picker. Suggested default is `Alt+Shift+S`.
+Some browser pages, including `chrome://` pages and the Chrome Web Store, do not allow extensions to select their content.
 
-Hover for the dashed box, click to copy Markdown, or press Escape to cancel.
+---
 
-Restricted pages (`chrome://`, the Web Store) cannot be picked.
+## License
 
-## Build
-
-```sh
-pnpm build
-pnpm build:firefox
-```
-
-## Release
-
-Push a tag that matches `package.json` `version` (`0.1.0` is tagged `v0.1.0`). GitHub Actions zips the Chrome MV3 build, attaches it to a GitHub Release, and submits it to the Chrome Web Store with the v2 API.
-
-```sh
-git tag v0.1.0
-git push origin v0.1.0
-```
-
-First-time listing is manual in the [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole). The store API cannot create items, so upload `pnpm zip` output once by hand, then set these repo secrets:
-
-- `CHROME_EXTENSION_ID`
-- `CHROME_PUBLISHER_ID`
-- `CHROME_SERVICE_ACCOUNT_CLIENT_EMAIL`
-- `CHROME_SERVICE_ACCOUNT_PRIVATE_KEY`
-
-Create a Google Cloud service account, enable the Chrome Web Store API, add the service account email in the Dashboard Account section, and store the JSON key fields above. Run `pnpm wxt submit init` locally and choose **v2**. After secrets exist:
-
-```sh
-pnpm zip
-pnpm wxt submit --dry-run --chrome-zip .output/*-chrome.zip
-```
-
-`--dry-run` checks auth and does not upload.
+[MIT](LICENSE)

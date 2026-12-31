@@ -4,7 +4,7 @@ export default defineConfig({
   manifestVersion: 3,
   manifest: {
     name: "HTML to Markdown Selector",
-    description: "Pick a page element and copy it as Markdown",
+    description: "Pick any webpage element and copy it as clean Markdown.",
     permissions: ["activeTab", "scripting", "clipboardWrite"],
     commands: {
       pick: {
