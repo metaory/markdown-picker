@@ -1,5 +1,5 @@
 <div align="center">
-    <img src="public/512.png" alt="icon" height="128" />
+    <img src="public/icon/512.png" alt="icon" height="128" />
     <h2>HTML to Markdown Selector</h2>
     <p>
       Select any element on a webpage and copy it as Markdown
