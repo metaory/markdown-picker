@@ -21,9 +21,9 @@ Press <kbd>Escape</kbd> to cancel.
 - code blocks
 
 <div align="center">
-    <img src="assets/marquee-promo-tile.png" alt="promo" width="70%" />
+    <img src="assets/marquee-promo-tile.jpg" alt="promo" width="70%" />
     <br>
-    <img src="assets/screenshot.png" alt="screenshot" width="70%" />
+    <img src="assets/screenshot.jpg" alt="screenshot" width="70%" />
 </div>
 
 ## Use it
