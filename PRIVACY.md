@@ -29,7 +29,7 @@ The extension handles this data only to inject the picker in the active tab, con
 
 ## Privacy policy draft
 
-### HTML to Markdown Selector Privacy Policy
+### Markdown Picker Privacy Policy
 
 When you start the picker, HTML to Markdown Selector accesses the active tab to display the picker. Hovering over the page identifies an element for highlighting. When you click an element, the extension reads its content, converts it to Markdown in your browser, and copies the result to your system clipboard. For a table cell or row, the containing table is converted.
 
