@@ -5,6 +5,8 @@ import { gfm } from "turndown-plugin-gfm";
 const NOISE = "script,style,noscript,template,title,link,meta";
 /** children that only render properly inside a table */
 const PART = "td,th,tr,thead,tbody,tfoot,caption";
+/** elements whose URL attribute is worth resolving */
+const URLED = "img[src],a[href]";
 
 const opts = { headingStyle: "atx", codeBlockStyle: "fenced" };
 const td = new TurndownService(opts);
@@ -55,10 +57,23 @@ const mirror = (src) => {
   return out;
 };
 
+/** resolve an attribute of each node against the document base
+ * @param {string} base @returns {(n: Element) => void} */
+const absolute = (base) => (n) => {
+  const attr = n.nodeName === "IMG" ? "src" : "href";
+  const url = URL.parse(n.getAttribute(attr), base);
+  if (url) n.setAttribute(attr, url.href);
+};
+
 /** @param {Element} el @returns {string} */
 const convert = (el) => {
   const clone = mirror(el);
   [].map.call(clone.querySelectorAll(NOISE), (n) => n.remove());
+  // include the picked node itself: querySelectorAll only walks descendants
+  const urls = clone.matches(URLED)
+    ? [clone, ...clone.querySelectorAll(URLED)]
+    : clone.querySelectorAll(URLED);
+  [].map.call(urls, absolute(el.baseURI));
   // serialize so the picked element's own rule fires: turndown processes a root's
   // children, so handing it the node itself would skip the node's own rule
   return td.turndown(clone.outerHTML).trim();
